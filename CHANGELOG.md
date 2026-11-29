@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.2.3](https://github.com/devopsarr/terraform-provider-prowlarr/compare/v3.2.2...v3.2.3) (2026-11-29)
+
+
+### Bug Fixes
+
+* remove a resource deleted outside Terraform from state ([7390abb](https://github.com/devopsarr/terraform-provider-prowlarr/commit/7390abbb3c0c1e9b16e05a353207cbee679860e0))
+* remove a resource deleted outside Terraform from state ([abedd08](https://github.com/devopsarr/terraform-provider-prowlarr/commit/abedd08b27f3185de1a5961d9bf5053d7a014f59)), closes [#291](https://github.com/devopsarr/terraform-provider-prowlarr/issues/291)
+
 ## [3.2.2](https://github.com/devopsarr/terraform-provider-prowlarr/compare/v3.2.1...v3.2.2) (2026-10-06)
 
 
