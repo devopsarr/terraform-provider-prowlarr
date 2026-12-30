@@ -25,6 +25,7 @@ func TestAccApplicationReadarrResource(t *testing.T) {
 				Config: testAccApplicationReadarrResourceConfig("resourceReadarrTest", "false"),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("prowlarr_application_readarr.test", "prowlarr_url", "false"),
+					resource.TestCheckResourceAttr("prowlarr_application_readarr.test", "sync_reject_blocklisted_torrent_hashes_while_grabbing", "true"),
 					resource.TestCheckResourceAttrSet("prowlarr_application_readarr.test", "id"),
 				),
 			},
@@ -62,5 +63,6 @@ func testAccApplicationReadarrResourceConfig(name, prowlarr string) string {
 		prowlarr_url = "%s"
 		api_key = "APIKey"
 		sync_categories = [2010, 2020]
+		sync_reject_blocklisted_torrent_hashes_while_grabbing = true
 	}`, name, prowlarr)
 }

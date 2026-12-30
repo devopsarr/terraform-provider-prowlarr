@@ -69,6 +69,7 @@ resource "prowlarr_host" "test" {
 
 ### Optional
 
+- `history_cleanup_days` (Number) History cleanup days.
 - `launch_browser` (Boolean) Launch browser flag.
 
 ### Read-Only

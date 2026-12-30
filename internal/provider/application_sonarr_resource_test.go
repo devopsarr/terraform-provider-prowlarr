@@ -25,6 +25,8 @@ func TestAccApplicationSonarrResource(t *testing.T) {
 				Config: testAccApplicationSonarrResourceConfig("resourceSonarrTest", "false", "[5070]"),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("prowlarr_application_sonarr.test", "prowlarr_url", "false"),
+					resource.TestCheckResourceAttr("prowlarr_application_sonarr.test", "sync_reject_blocklisted_torrent_hashes_while_grabbing", "true"),
+					resource.TestCheckResourceAttr("prowlarr_application_sonarr.test", "sync_anime_standard_format_search", "true"),
 					resource.TestCheckResourceAttrSet("prowlarr_application_sonarr.test", "id"),
 				),
 			},
@@ -70,5 +72,7 @@ func testAccApplicationSonarrResourceConfig(name, prowlarr, animeCategories stri
 		api_key = "APIKey"
 		sync_categories = [5010, 5020]
 		anime_sync_categories = %s
+		sync_reject_blocklisted_torrent_hashes_while_grabbing = true
+		sync_anime_standard_format_search = true
 	}`, name, prowlarr, animeCategories)
 }

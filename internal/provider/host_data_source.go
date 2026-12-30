@@ -43,6 +43,10 @@ func (d *HostDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, r
 				MarkdownDescription: "TCP port.",
 				Computed:            true,
 			},
+			"history_cleanup_days": schema.Int64Attribute{
+				MarkdownDescription: "History cleanup days.",
+				Computed:            true,
+			},
 			"id": schema.Int64Attribute{
 				MarkdownDescription: "Host ID.",
 				Computed:            true,

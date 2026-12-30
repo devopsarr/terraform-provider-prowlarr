@@ -101,6 +101,14 @@ func (d *ApplicationsDataSource) Schema(_ context.Context, _ datasource.SchemaRe
 							Computed:            true,
 							ElementType:         types.Int64Type,
 						},
+						"sync_reject_blocklisted_torrent_hashes_while_grabbing": schema.BoolAttribute{
+							MarkdownDescription: "Sync reject blocklisted torrent hashes while grabbing.",
+							Computed:            true,
+						},
+						"sync_anime_standard_format_search": schema.BoolAttribute{
+							MarkdownDescription: "Sync anime standard format search.",
+							Computed:            true,
+						},
 					},
 				},
 			},

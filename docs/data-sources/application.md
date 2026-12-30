@@ -35,6 +35,8 @@ data "prowlarr_application" "example" {
 - `id` (Number) Application ID.
 - `implementation` (String) Application implementation name.
 - `prowlarr_url` (String) Prowlarr URL.
+- `sync_anime_standard_format_search` (Boolean) Sync anime standard format search.
 - `sync_categories` (Set of Number) Sync categories.
 - `sync_level` (String) Sync level.
+- `sync_reject_blocklisted_torrent_hashes_while_grabbing` (Boolean) Sync reject blocklisted torrent hashes while grabbing.
 - `tags` (Set of Number) List of associated tags.

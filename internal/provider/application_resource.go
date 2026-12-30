@@ -29,6 +29,7 @@ var (
 )
 
 var applicationFields = helpers.Fields{
+	Bools:     []string{"syncRejectBlocklistedTorrentHashesWhileGrabbing", "syncAnimeStandardFormatSearch"},
 	Strings:   []string{"prowlarrUrl", "baseUrl", "apiKey"},
 	IntSlices: []string{"syncCategories", "animeSyncCategories"},
 }
@@ -45,17 +46,19 @@ type ApplicationResource struct {
 
 // Application describes the application data model.
 type Application struct {
-	SyncCategories      types.Set    `tfsdk:"sync_categories"`
-	AnimeSyncCategories types.Set    `tfsdk:"anime_sync_categories"`
-	Tags                types.Set    `tfsdk:"tags"`
-	Name                types.String `tfsdk:"name"`
-	ConfigContract      types.String `tfsdk:"config_contract"`
-	Implementation      types.String `tfsdk:"implementation"`
-	SyncLevel           types.String `tfsdk:"sync_level"`
-	ProwlarrURL         types.String `tfsdk:"prowlarr_url"`
-	BaseURL             types.String `tfsdk:"base_url"`
-	APIKey              types.String `tfsdk:"api_key"`
-	ID                  types.Int64  `tfsdk:"id"`
+	SyncCategories                                  types.Set    `tfsdk:"sync_categories"`
+	AnimeSyncCategories                             types.Set    `tfsdk:"anime_sync_categories"`
+	Tags                                            types.Set    `tfsdk:"tags"`
+	Name                                            types.String `tfsdk:"name"`
+	ConfigContract                                  types.String `tfsdk:"config_contract"`
+	Implementation                                  types.String `tfsdk:"implementation"`
+	SyncLevel                                       types.String `tfsdk:"sync_level"`
+	ProwlarrURL                                     types.String `tfsdk:"prowlarr_url"`
+	BaseURL                                         types.String `tfsdk:"base_url"`
+	APIKey                                          types.String `tfsdk:"api_key"`
+	ID                                              types.Int64  `tfsdk:"id"`
+	SyncRejectBlocklistedTorrentHashesWhileGrabbing types.Bool   `tfsdk:"sync_reject_blocklisted_torrent_hashes_while_grabbing"`
+	SyncAnimeStandardFormatSearch                   types.Bool   `tfsdk:"sync_anime_standard_format_search"`
 }
 
 func (a Application) getType() attr.Type {
@@ -72,6 +75,8 @@ func (a Application) getType() attr.Type {
 			"base_url":              types.StringType,
 			"api_key":               types.StringType,
 			"id":                    types.Int64Type,
+			"sync_reject_blocklisted_torrent_hashes_while_grabbing": types.BoolType,
+			"sync_anime_standard_format_search":                     types.BoolType,
 		})
 }
 
@@ -143,6 +148,16 @@ func (r *ApplicationResource) Schema(_ context.Context, _ resource.SchemaRequest
 				Optional:            true,
 				Computed:            true,
 				ElementType:         types.Int64Type,
+			},
+			"sync_reject_blocklisted_torrent_hashes_while_grabbing": schema.BoolAttribute{
+				MarkdownDescription: "Sync reject blocklisted torrent hashes while grabbing.",
+				Optional:            true,
+				Computed:            true,
+			},
+			"sync_anime_standard_format_search": schema.BoolAttribute{
+				MarkdownDescription: "Sync anime standard format search.",
+				Optional:            true,
+				Computed:            true,
 			},
 		},
 	}

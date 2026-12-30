@@ -44,19 +44,20 @@ type HostResource struct {
 
 // Host describes the host data model.
 type Host struct {
-	ProxyConfig    types.Object `tfsdk:"proxy"`
-	SSLConfig      types.Object `tfsdk:"ssl"`
-	AuthConfig     types.Object `tfsdk:"authentication"`
-	BackupConfig   types.Object `tfsdk:"backup"`
-	UpdateConfig   types.Object `tfsdk:"update"`
-	LoggingConfig  types.Object `tfsdk:"logging"`
-	InstanceName   types.String `tfsdk:"instance_name"`
-	ApplicationURL types.String `tfsdk:"application_url"`
-	BindAddress    types.String `tfsdk:"bind_address"`
-	URLBase        types.String `tfsdk:"url_base"`
-	ID             types.Int64  `tfsdk:"id"`
-	Port           types.Int64  `tfsdk:"port"`
-	LaunchBrowser  types.Bool   `tfsdk:"launch_browser"`
+	ProxyConfig        types.Object `tfsdk:"proxy"`
+	SSLConfig          types.Object `tfsdk:"ssl"`
+	AuthConfig         types.Object `tfsdk:"authentication"`
+	BackupConfig       types.Object `tfsdk:"backup"`
+	UpdateConfig       types.Object `tfsdk:"update"`
+	LoggingConfig      types.Object `tfsdk:"logging"`
+	InstanceName       types.String `tfsdk:"instance_name"`
+	ApplicationURL     types.String `tfsdk:"application_url"`
+	BindAddress        types.String `tfsdk:"bind_address"`
+	URLBase            types.String `tfsdk:"url_base"`
+	ID                 types.Int64  `tfsdk:"id"`
+	Port               types.Int64  `tfsdk:"port"`
+	HistoryCleanupDays types.Int64  `tfsdk:"history_cleanup_days"`
+	LaunchBrowser      types.Bool   `tfsdk:"launch_browser"`
 }
 
 // ProxyConfig is part of Host.
@@ -194,6 +195,14 @@ func (r *HostResource) Schema(_ context.Context, _ resource.SchemaRequest, resp 
 			"port": schema.Int64Attribute{
 				MarkdownDescription: "TCP port.",
 				Required:            true,
+			},
+			"history_cleanup_days": schema.Int64Attribute{
+				MarkdownDescription: "History cleanup days.",
+				Optional:            true,
+				Computed:            true,
+				PlanModifiers: []planmodifier.Int64{
+					int64planmodifier.UseStateForUnknown(),
+				},
 			},
 			"id": schema.Int64Attribute{
 				MarkdownDescription: "Host ID.",
@@ -508,6 +517,7 @@ func (h *Host) write(ctx context.Context, host *prowlarr.HostConfigResource, dia
 	h.URLBase = types.StringValue(host.GetUrlBase())
 	h.ID = types.Int64Value(int64(host.GetId()))
 	h.Port = types.Int64Value(int64(host.GetPort()))
+	h.HistoryCleanupDays = types.Int64Value(int64(host.GetHistoryCleanupDays()))
 	h.LaunchBrowser = types.BoolValue(host.GetLaunchBrowser())
 
 	proxy := ProxyConfig{}
@@ -599,6 +609,10 @@ func (h *Host) read(ctx context.Context, diags *diag.Diagnostics) *prowlarr.Host
 	host.SetId(int32(h.ID.ValueInt64()))
 	host.SetPort(int32(h.Port.ValueInt64()))
 	host.SetLaunchBrowser(h.LaunchBrowser.ValueBool())
+
+	if !h.HistoryCleanupDays.IsNull() && !h.HistoryCleanupDays.IsUnknown() {
+		host.SetHistoryCleanupDays(int32(h.HistoryCleanupDays.ValueInt64()))
+	}
 
 	proxy := ProxyConfig{}
 	ssl := SSLConfig{}
