@@ -40,6 +40,7 @@ resource "prowlarr_application_radarr" "example" {
 ### Optional
 
 - `sync_categories` (Set of Number) Sync categories.
+- `sync_reject_blocklisted_torrent_hashes_while_grabbing` (Boolean) Sync reject blocklisted torrent hashes while grabbing.
 - `tags` (Set of Number) List of associated tags.
 
 ### Read-Only

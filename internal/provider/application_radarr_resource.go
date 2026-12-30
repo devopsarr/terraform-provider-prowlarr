@@ -43,14 +43,15 @@ type ApplicationRadarrResource struct {
 
 // ApplicationRadarr describes the application data model.
 type ApplicationRadarr struct {
-	SyncCategories types.Set    `tfsdk:"sync_categories"`
-	Tags           types.Set    `tfsdk:"tags"`
-	Name           types.String `tfsdk:"name"`
-	SyncLevel      types.String `tfsdk:"sync_level"`
-	ProwlarrURL    types.String `tfsdk:"prowlarr_url"`
-	BaseURL        types.String `tfsdk:"base_url"`
-	APIKey         types.String `tfsdk:"api_key"`
-	ID             types.Int64  `tfsdk:"id"`
+	SyncCategories                                  types.Set    `tfsdk:"sync_categories"`
+	Tags                                            types.Set    `tfsdk:"tags"`
+	Name                                            types.String `tfsdk:"name"`
+	SyncLevel                                       types.String `tfsdk:"sync_level"`
+	ProwlarrURL                                     types.String `tfsdk:"prowlarr_url"`
+	BaseURL                                         types.String `tfsdk:"base_url"`
+	APIKey                                          types.String `tfsdk:"api_key"`
+	ID                                              types.Int64  `tfsdk:"id"`
+	SyncRejectBlocklistedTorrentHashesWhileGrabbing types.Bool   `tfsdk:"sync_reject_blocklisted_torrent_hashes_while_grabbing"`
 }
 
 func (a ApplicationRadarr) toApplication() *Application {
@@ -63,6 +64,7 @@ func (a ApplicationRadarr) toApplication() *Application {
 		BaseURL:        a.BaseURL,
 		APIKey:         a.APIKey,
 		ID:             a.ID,
+		SyncRejectBlocklistedTorrentHashesWhileGrabbing: a.SyncRejectBlocklistedTorrentHashesWhileGrabbing,
 		ConfigContract: types.StringValue(applicationRadarrConfigContract),
 		Implementation: types.StringValue(applicationRadarrImplementation),
 	}
@@ -77,6 +79,7 @@ func (a *ApplicationRadarr) fromApplication(application *Application) {
 	a.BaseURL = application.BaseURL
 	a.ProwlarrURL = application.ProwlarrURL
 	a.APIKey = application.APIKey
+	a.SyncRejectBlocklistedTorrentHashesWhileGrabbing = application.SyncRejectBlocklistedTorrentHashesWhileGrabbing
 }
 
 func (r *ApplicationRadarrResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -130,6 +133,11 @@ func (r *ApplicationRadarrResource) Schema(_ context.Context, _ resource.SchemaR
 				Optional:            true,
 				Computed:            true,
 				ElementType:         types.Int64Type,
+			},
+			"sync_reject_blocklisted_torrent_hashes_while_grabbing": schema.BoolAttribute{
+				MarkdownDescription: "Sync reject blocklisted torrent hashes while grabbing.",
+				Optional:            true,
+				Computed:            true,
 			},
 		},
 	}

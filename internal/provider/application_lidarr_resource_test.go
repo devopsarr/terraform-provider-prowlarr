@@ -25,6 +25,7 @@ func TestAccApplicationLidarrResource(t *testing.T) {
 				Config: testAccApplicationLidarrResourceConfig("resourceLidarrTest", "false"),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("prowlarr_application_lidarr.test", "prowlarr_url", "false"),
+					resource.TestCheckResourceAttr("prowlarr_application_lidarr.test", "sync_reject_blocklisted_torrent_hashes_while_grabbing", "true"),
 					resource.TestCheckResourceAttrSet("prowlarr_application_lidarr.test", "id"),
 				),
 			},
@@ -62,5 +63,6 @@ func testAccApplicationLidarrResourceConfig(name, prowlarr string) string {
 		prowlarr_url = "%s"
 		api_key = "APIKey"
 		sync_categories = [3010, 3020]
+		sync_reject_blocklisted_torrent_hashes_while_grabbing = true
 	}`, name, prowlarr)
 }

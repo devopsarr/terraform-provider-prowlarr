@@ -25,6 +25,7 @@ func TestAccApplicationWhisparrResource(t *testing.T) {
 				Config: testAccApplicationWhisparrResourceConfig("resourceWhisparrTest", "false"),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("prowlarr_application_whisparr.test", "prowlarr_url", "false"),
+					resource.TestCheckResourceAttr("prowlarr_application_whisparr.test", "sync_reject_blocklisted_torrent_hashes_while_grabbing", "true"),
 					resource.TestCheckResourceAttrSet("prowlarr_application_whisparr.test", "id"),
 				),
 			},
@@ -62,5 +63,6 @@ func testAccApplicationWhisparrResourceConfig(name, prowlarr string) string {
 		prowlarr_url = "%s"
 		api_key = "APIKey"
 		sync_categories = [6010, 6020]
+		sync_reject_blocklisted_torrent_hashes_while_grabbing = true
 	}`, name, prowlarr)
 }
